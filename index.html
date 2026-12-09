@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10192c">
+<meta name="description" content="送给延梦霏小朋友的圣诞惊喜。">
+<title>梦霏的圣诞奇遇记 · Christmas With You</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Noto+Serif+SC:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap');
+:root{--night:#0b1427;--blue:#142542;--blue2:#203a5b;--gold:#e7c783;--gold2:#b98c49;--cream:#f8f1e5;--muted:#c6cbd5;--wine:#8d3545;--green:#24473f;--glass:rgba(255,255,255,.075);--line:rgba(231,199,131,.24);--serif:"DM Serif Display","Noto Serif SC",serif;--cn:"Noto Serif SC",serif;--sans:Manrope,"Noto Serif SC",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}body{margin:0;background:var(--night);color:var(--cream);font-family:var(--sans);overflow-x:hidden}body.lock{overflow:hidden}button,input,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}::selection{background:var(--gold);color:#172039}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30;opacity:.7}
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,#b88b4a,#fff0c2);z-index:80}
+.topbar{position:fixed;z-index:60;top:0;left:0;right:0;padding:calc(13px + env(safe-area-inset-top)) clamp(16px,4vw,56px) 13px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,rgba(7,14,28,.78),transparent);transition:.3s}
+.brand{font-family:var(--serif);letter-spacing:.12em;color:var(--gold);font-size:14px}.top-actions{display:flex;gap:9px;align-items:center}.icon-btn{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:var(--cream);border-radius:50px;width:40px;height:40px;display:grid;place-items:center;backdrop-filter:blur(12px);font-size:16px}.menu-btn{display:none}
+.nav{display:flex;gap:22px;font-size:11px;letter-spacing:.12em;color:#d8dce4}.nav a{opacity:.8;transition:.2s}.nav a:hover{color:var(--gold);opacity:1}
+section{position:relative;min-height:100svh;padding:110px clamp(20px,7vw,110px);display:flex;align-items:center;justify-content:center;overflow:hidden;isolation:isolate}
+.section-inner{width:min(1120px,100%);margin:auto;position:relative;z-index:2}
+.eyebrow{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
+h1,h2,h3,p{margin-top:0}h1,h2,.serif{font-family:var(--serif);font-weight:400}h1{font-size:clamp(42px,8.3vw,104px);line-height:.98;letter-spacing:-.035em;margin-bottom:22px}h2{font-size:clamp(36px,6vw,68px);line-height:1.1;margin-bottom:18px}h3{font-family:var(--cn);font-weight:500}
+.lead{font-family:var(--cn);font-size:clamp(15px,2vw,19px);line-height:2;color:#e3e0dc;letter-spacing:.08em}.small{font-size:12px;line-height:1.9;color:var(--muted)}
+.gold{color:var(--gold)}.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}.centered{margin-left:auto;margin-right:auto}
+.btn{border:1px solid rgba(231,199,131,.65);background:linear-gradient(135deg,rgba(231,199,131,.19),rgba(185,140,73,.06));color:#fff2d4;padding:15px 25px;border-radius:2px;letter-spacing:.12em;font-size:12px;transition:transform .25s,background .25s,border .25s;backdrop-filter:blur(10px);min-height:48px}
+.btn:hover{transform:translateY(-3px);background:rgba(231,199,131,.23);border-color:var(--gold)}.btn:active{transform:scale(.98)}
+.btn-ghost{border-color:rgba(255,255,255,.23);background:rgba(255,255,255,.05)}
+.hero{background:radial-gradient(ellipse at 50% 70%,rgba(37,76,94,.55),transparent 45%),linear-gradient(180deg,#091326 0%,#132542 58%,#1d344d 100%);text-align:center;min-height:100svh;padding-top:100px}
+.hero:before,.scene:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(228,190,119,.18),transparent 38%),linear-gradient(180deg,transparent 55%,rgba(4,10,22,.6));z-index:-1}
+.moon{position:absolute;width:clamp(80px,13vw,160px);aspect-ratio:1;border-radius:50%;top:13%;right:17%;background:radial-gradient(circle at 35% 35%,#fff9dc,#e8d8a8 52%,rgba(221,197,144,.1) 72%);box-shadow:0 0 55px 16px rgba(240,218,164,.15),0 0 130px rgba(230,205,150,.12);opacity:.85}
+.hero-copy{position:relative;z-index:3;max-width:850px;margin:auto}.hero h1 span{display:block;font-size:.3em;letter-spacing:.28em;color:var(--gold);margin-bottom:20px;font-family:var(--sans);font-weight:400}
+.hero .lead{max-width:540px;margin:0 auto 32px}
+.hero-bottom{position:absolute;bottom:34px;left:0;right:0;color:#c8cbd1;font-size:10px;letter-spacing:.25em;z-index:3}.scroll-line{height:34px;width:1px;background:linear-gradient(var(--gold),transparent);margin:12px auto 0}
+.forest{position:absolute;bottom:-2px;left:0;right:0;height:42%;z-index:1;pointer-events:none}
+.tree{position:absolute;bottom:0;width:0;height:0;border-left:clamp(50px,8vw,100px) solid transparent;border-right:clamp(50px,8vw,100px) solid transparent;border-bottom:clamp(180px,31vw,380px) solid #102b2c;filter:drop-shadow(0 0 18px rgba(4,12,22,.35))}
+.tree:before{content:"";position:absolute;left:calc(clamp(50px,8vw,100px)*-.48);top:55px;width:0;height:0;border-left:clamp(45px,7vw,88px) solid transparent;border-right:clamp(45px,7vw,88px) solid transparent;border-bottom:clamp(130px,23vw,275px) solid #173a39}
+.tree:after{content:"";position:absolute;left:-5px;top:0;width:10px;height:80px;background:#5c4030;transform:translateY(95%)}
+.tree.one{left:8%;transform:scale(.7);transform-origin:bottom}.tree.two{right:7%;transform:scale(.85);transform-origin:bottom}.tree.main{left:50%;transform:translateX(-50%);border-bottom-color:#173c38;filter:drop-shadow(0 0 35px rgba(226,190,115,.18))}
+.tree.main:before{border-bottom-color:#205046}
+.tree-star{position:absolute;left:50%;top:-19px;transform:translateX(-50%);color:#f7d98d;font-size:27px;text-shadow:0 0 16px #f5d17a,0 0 35px #e4bd70}
+.lights{position:absolute;inset:35% 25% 8%;background:radial-gradient(circle,#f9d98b 0 2px,transparent 3px);background-size:26px 32px;filter:drop-shadow(0 0 5px #e8c36e);opacity:.9;animation:twinkle 2.4s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.45}to{opacity:1;filter:drop-shadow(0 0 9px #ffe2a1)}}
+.scene{background:radial-gradient(ellipse at 80% 20%,rgba(45,73,105,.35),transparent 40%),linear-gradient(145deg,#101c32,#152a45 65%,#0b172b)}
+.scene.alt{background:radial-gradient(ellipse at 15% 80%,rgba(44,82,75,.28),transparent 42%),linear-gradient(145deg,#0b1729,#172b42)}
+.scene:after{content:"";position:absolute;width:55vw;height:55vw;max-width:700px;max-height:700px;border:1px solid rgba(231,199,131,.08);border-radius:50%;right:-25vw;top:15%;box-shadow:0 0 0 45px rgba(231,199,131,.018),0 0 0 100px rgba(231,199,131,.015);z-index:-1}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,7vw,100px);align-items:center}
+.art{min-height:420px;position:relative;border:1px solid rgba(231,199,131,.22);background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.015));overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.24)}
+.art:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,rgba(239,202,130,.32),transparent 35%),linear-gradient(180deg,transparent 30%,rgba(6,14,26,.72))}
+.art-sky{position:absolute;inset:0;background:radial-gradient(circle at 70% 18%,#f3dca8 0 2px,transparent 3px),radial-gradient(circle at 18% 28%,#f3dca8 0 1px,transparent 2px),radial-gradient(circle at 42% 13%,#fff 0 1px,transparent 2px);background-size:100% 100%}
+.art-mountain{position:absolute;bottom:0;left:-10%;width:120%;height:52%;background:linear-gradient(150deg,#203e4c,#0c1d30);clip-path:polygon(0 100%,0 62%,20% 20%,38% 64%,58% 5%,78% 57%,100% 28%,100% 100%)}
+.art-cabin{position:absolute;bottom:16%;left:50%;transform:translateX(-50%);width:34%;height:24%;background:#422f2a;box-shadow:inset 0 0 30px #e5a85a,0 0 45px rgba(235,170,88,.28)}
+.art-cabin:before{content:"";position:absolute;top:-38%;left:-10%;width:120%;height:48%;background:#6c4840;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.art-cabin:after{content:"";position:absolute;top:25%;left:40%;width:20%;height:40%;background:#f7cb76;box-shadow:0 0 22px #e9b65d}
+.art-caption{position:absolute;bottom:22px;left:24px;right:24px;z-index:2;font-family:var(--serif);font-size:clamp(18px,2.2vw,27px);color:#fff0ce}
+.chapter-tag{color:var(--gold);font-size:10px;letter-spacing:.28em;margin-bottom:16px}
+.memory-list{display:grid;gap:14px;margin-top:28px}.memory{padding:17px 18px;border-left:1px solid var(--gold2);background:linear-gradient(90deg,rgba(231,199,131,.09),transparent);transition:.25s}.memory:hover{transform:translateX(5px);background:linear-gradient(90deg,rgba(231,199,131,.15),transparent)}.memory b{display:block;font-family:var(--cn);font-weight:500;margin-bottom:6px;color:#f4dfb5}.memory span{font-size:12px;color:#c6cbd5;line-height:1.8}
+.letter-section{background:radial-gradient(ellipse at center,rgba(121,74,58,.22),transparent 55%),linear-gradient(140deg,#171a2b,#182a40)}
+.envelope-wrap{display:flex;flex-direction:column;align-items:center;gap:24px}.envelope{position:relative;width:min(340px,78vw);height:220px;border:0;background:transparent;perspective:900px;filter:drop-shadow(0 24px 25px rgba(0,0,0,.3));transition:.3s}.env-body{position:absolute;inset:0;background:linear-gradient(145deg,#f3e5ce,#d9c5a7);border-radius:4px;overflow:hidden}.env-body:before,.env-body:after{content:"";position:absolute;bottom:0;width:0;height:0;border-style:solid}.env-body:before{left:0;border-width:0 170px 125px;border-color:transparent transparent #e8d8c0}.env-body:after{right:0;border-width:0 170px 125px;border-color:transparent transparent #d8c3a6}
+.env-flap{position:absolute;top:0;left:0;width:0;height:0;border-left:170px solid transparent;border-right:170px solid transparent;border-top:125px solid #f8ecd9;transform-origin:top;transition:transform .8s;z-index:4}
+.seal{position:absolute;z-index:5;top:87px;left:50%;transform:translateX(-50%);width:47px;height:47px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#bd5961,#7d2435);color:#f8d9b1;box-shadow:0 3px 12px #7b3440;font-size:20px;transition:.4s}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:1}.envelope.open .seal{opacity:0;transform:translateX(-50%) scale(.5)}
+.letter{display:none;width:min(660px,100%);padding:clamp(25px,5vw,48px);background:#f4ead8;color:#59473a;box-shadow:0 25px 80px rgba(0,0,0,.3);font-family:var(--cn);line-height:2.15;position:relative;animation:paperIn .8s ease both}
+.letter.show{display:block}.letter:before{content:"";position:absolute;inset:12px;border:1px solid rgba(146,103,68,.24);pointer-events:none}.letter h3{font-family:var(--serif);font-size:26px;color:#865a42}.letter p{font-size:14px;margin:0 0 12px}.letter .sign{color:#9c4850;font-size:19px;margin-top:25px}
+@keyframes paperIn{from{opacity:0;transform:translateY(35px) scale(.97)}to{opacity:1;transform:none}}
+.gift-stage{height:330px;display:grid;place-items:center;position:relative}.gift{position:relative;width:190px;height:150px;border:0;background:transparent;filter:drop-shadow(0 18px 22px rgba(0,0,0,.3));transition:.3s}.gift:hover{transform:translateY(-6px)}.gift-box{position:absolute;bottom:0;left:10px;right:10px;height:112px;background:linear-gradient(110deg,#6f1e31,#a53a49 45%,#6c1e31);border:1px solid #d9a45f}.gift-box:before{content:"";position:absolute;left:43%;width:22%;height:100%;background:linear-gradient(90deg,#c18a46,#f0d18a,#a66c35)}
+.gift-lid{position:absolute;top:25px;left:0;right:0;height:38px;background:linear-gradient(110deg,#8c2d3f,#c34b57,#762236);border:1px solid #e3b46d;z-index:2;transition:transform .8s}
+.gift-lid:before{content:"";position:absolute;left:42%;width:24%;height:100%;background:linear-gradient(90deg,#c18a46,#f0d18a,#a66c35)}
+.bow{position:absolute;z-index:3;top:0;left:50%;transform:translateX(-50%);width:70px;height:36px}.bow:before,.bow:after{content:"";position:absolute;width:36px;height:25px;border:7px solid #e6c27b;border-radius:50% 50% 10% 50%;transform:rotate(28deg)}.bow:after{left:34px;transform:scaleX(-1) rotate(28deg)}
+.gift.open .gift-lid{transform:translate(14px,-65px) rotate(12deg)}.gift.open .bow{transform:translate(-50%,-65px) rotate(12deg);transition:.8s}
+.gift-glow{position:absolute;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(244,203,119,.36),transparent 68%);opacity:0;transition:.8s}.gift.open+.gift-glow{opacity:1}
+.gift-message{max-width:570px;margin:0 auto;padding:28px;border:1px solid var(--line);background:rgba(255,255,255,.05);text-align:center;display:none;animation:paperIn .8s ease}.gift-message.show{display:block}
+.wishes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px}
+.wish{min-height:155px;padding:22px 16px;border:1px solid rgba(231,199,131,.18);background:rgba(255,255,255,.035);color:var(--cream);text-align:center;transition:.3s;position:relative;overflow:hidden}
+.wish:hover{transform:translateY(-5px);border-color:rgba(231,199,131,.55);background:rgba(231,199,131,.08)}
+.wish .star{display:block;color:#a9b9d1;font-size:27px;margin-bottom:12px;transition:.4s}.wish.done .star{color:#ffdc8d;text-shadow:0 0 18px #edc66e;transform:scale(1.25)}.wish p{font-family:var(--cn);font-size:13px;line-height:1.8;margin:0}.wish small{display:block;margin-top:10px;color:var(--gold);font-size:10px;letter-spacing:.1em}
+.add-wish{display:flex;gap:10px;max-width:560px;margin:24px auto 0}.add-wish input,.wish-input{min-width:0;flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(231,199,131,.28);color:white;padding:14px 16px;outline:none;border-radius:0}.add-wish input:focus,.wish-input:focus{border-color:var(--gold)}input::placeholder{color:#aeb6c3}
+.starfield{background:radial-gradient(ellipse at 50% 50%,#1b3152,#0a1428 70%);text-align:center}.starfield:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(rgba(231,199,131,.8) 1px,transparent 1.5px);background-size:83px 83px,137px 137px;background-position:0 0,30px 40px;opacity:.32;animation:stars 35s linear infinite}
+@keyframes stars{to{background-position:83px 83px,167px 177px}}
+.wish-form{display:flex;gap:10px;max-width:570px;margin:28px auto 0}.wish-form input{flex:1;min-width:0}.wish-result{min-height:60px;margin:25px auto 0;color:var(--gold);font-family:var(--cn);line-height:1.9}
+.shooting{position:absolute;width:120px;height:2px;background:linear-gradient(90deg,transparent,#fff3bf);transform:rotate(-35deg);filter:drop-shadow(0 0 5px #f5d38a);animation:shoot 1.3s ease-out forwards;pointer-events:none}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(-35deg)}15%{opacity:1}100%{opacity:0;transform:translate(-260px,170px) rotate(-35deg)}}
+.final{background:radial-gradient(ellipse at 50% 45%,rgba(198,151,80,.16),transparent 45%),linear-gradient(180deg,#101d35,#080f20);text-align:center}
+.final h2{font-size:clamp(40px,8vw,88px);color:var(--gold)}.final-message{max-width:600px;margin:30px auto;font-family:var(--cn);line-height:2.25;color:#e5e1d9;font-size:15px}
+.final-star{font-size:32px;color:#ffdf9b;text-shadow:0 0 25px #edc875;animation:pulse 2s infinite}.hidden-star{display:none;margin:25px auto 0;animation:paperIn .8s ease}.hidden-star.show{display:block}
+@keyframes pulse{50%{transform:scale(1.22);text-shadow:0 0 40px #f6d78e}}
+footer{padding:25px;text-align:center;background:#080f1d;color:#8993a5;font-size:10px;letter-spacing:.15em}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:none}
+.toast{position:fixed;z-index:100;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,20px);padding:12px 18px;background:rgba(12,23,40,.92);border:1px solid var(--line);color:#f5e7c9;font-size:12px;opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+.mobile-nav{display:none;position:fixed;z-index:59;inset:0;background:rgba(7,15,29,.97);backdrop-filter:blur(20px);align-items:center;justify-content:center;flex-direction:column;gap:26px}.mobile-nav.show{display:flex}.mobile-nav a{font-family:var(--serif);font-size:25px;color:var(--cream)}
+@media(max-width:760px){
+ .topbar{padding:calc(10px + env(safe-area-inset-top)) 16px 10px}.nav{display:none}.menu-btn{display:grid}.brand{font-size:12px}
+ section{padding:100px 22px;min-height:100svh}.hero{padding-top:110px}.moon{top:15%;right:10%;width:76px}
+ .forest{height:34%}.tree.one{left:-4%;transform:scale(.48);transform-origin:bottom}.tree.two{right:-4%;transform:scale(.55);transform-origin:bottom}.tree.main{transform:translateX(-50%) scale(.72);transform-origin:bottom}
+ .split{grid-template-columns:1fr;gap:28px}.art{min-height:310px;order:0}.split-copy{order:1}.wishes{grid-template-columns:repeat(2,1fr);gap:10px}.wish{min-height:145px;padding:17px 11px}
+ .add-wish,.wish-form{flex-direction:column}.add-wish .btn,.wish-form .btn{width:100%}.letter{padding:28px 23px}.letter p{font-size:13px}.gift-stage{height:270px}
+ .hero-bottom{bottom:24px}.lead{line-height:1.9}.final-message{font-size:14px}
+}
+@media(max-width:380px){h1{font-size:39px}.wishes{gap:8px}.wish{min-height:140px}.wish p{font-size:12px}.brand{letter-spacing:.06em}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header class="topbar">
+  <a class="brand" href="#home">CHRISTMAS WITH YOU</a>
+  <nav class="nav" aria-label="章节导航">
+    <a href="#wonderland">圣诞世界</a><a href="#memories">我们的故事</a><a href="#letter">一封信</a><a href="#gift">礼物</a><a href="#wishes">愿望</a><a href="#forever">永远</a>
+  </nav>
+  <div class="top-actions">
+    <button class="icon-btn" id="musicBtn" aria-label="播放或暂停音乐" title="音乐开关">♫</button>
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开导航">☰</button>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#wonderland">圣诞世界</a><a href="#memories">我们的故事</a><a href="#letter">一封信</a><a href="#gift">神秘礼物</a><a href="#wishes">未来愿望</a><a href="#starlight">星空许愿</a><a href="#forever">最后的告白</a>
+  <button class="btn btn-ghost" id="closeMenu">返回</button>
+</nav>
+
+<section class="hero" id="home">
+  <div class="moon"></div>
+  <div class="forest">
+    <div class="tree one"><span class="lights"></span></div>
+    <div class="tree two"><span class="lights"></span></div>
+    <div class="tree main"><span class="tree-star">✦</span><span class="lights"></span></div>
+  </div>
+  <div class="hero-copy">
+    <p class="eyebrow">DECEMBER · A MAGICAL NIGHT</p>
+    <h1><span>A CHRISTMAS STORY</span>梦霏的<br><i class="gold">圣诞奇遇记</i></h1>
+    <p class="lead">叮咚，延梦霏小朋友，你有一份来自圣诞夜的神秘礼物。<br>请准备好，接下来是一场只属于你的浪漫旅行。</p>
+    <a class="btn" href="#wonderland">开启我们的圣诞之旅　✦</a>
+  </div>
+  <div class="hero-bottom">SCROLL TO ENTER OUR LITTLE WORLD<div class="scroll-line"></div></div>
+</section>
+
+<section class="scene" id="wonderland">
+ <div class="section-inner center reveal">
+  <p class="eyebrow">CHAPTER 01 · CHRISTMAS WONDERLAND</p>
+  <h2>YOU ARE MY<br><span class="gold">CHRISTMAS MIRACLE</span></h2>
+  <p class="lead">延梦霏小朋友，圣诞快乐。<br>如果冬天有颜色，我希望是遇见你的颜色。</p>
+  <div style="height:38px"></div>
+  <div class="art centered" style="max-width:720px;min-height:390px">
+   <div class="art-sky"></div><div class="art-mountain"></div><div class="tree main" style="transform:translateX(-50%) scale(.78);transform-origin:bottom;bottom:0;z-index:2"><span class="tree-star">✦</span><span class="lights"></span></div>
+   <div class="art-caption">A little winter, a little magic, and a lot of love.</div>
+  </div>
+  <p class="small" style="margin-top:25px">愿每一颗亮起的灯，都替我说一句：我好喜欢你。</p>
+ </div>
+</section>
+
+<section class="scene alt" id="memories">
+ <div class="section-inner split">
+  <div class="art reveal">
+   <div class="art-sky"></div><div class="art-mountain"></div><div class="art-cabin"></div>
+   <div class="art-caption">Somewhere in our winter dream.</div>
+  </div>
+  <div class="split-copy reveal">
+   <p class="chapter-tag">CHAPTER 02 · OUR LITTLE WORLD</p>
+   <h2>那些值得<br><span class="gold">珍藏的瞬间</span></h2>
+   <p class="lead">有些风景，因为想和你一起看，所以变得格外值得期待。</p>
+   <div class="memory-list">
+    <div class="memory"><b>01 · 相遇</b><span>从遇见你的那一刻开始，普通的日子也有了不一样的意义。</span></div>
+    <div class="memory"><b>02 · 心动</b><span>有些喜欢不需要特别的理由，只是看到你，就会觉得很开心。</span></div>
+    <div class="memory"><b>03 · 陪伴</b><span>我喜欢和你分享日常，也喜欢有你参与的每一个平凡瞬间。</span></div>
+    <div class="memory"><b>04 · 未来</b><span>未来还有很多地方想和你一起去，很多风景想和你一起看。</span></div>
+   </div>
+   <p class="small" style="margin-top:18px">这里先收藏我们的冬日想象，等以后再把真实照片和故事放进来。</p>
+  </div>
+ </div>
+</section>
+
+<section class="letter-section scene" id="letter">
+ <div class="section-inner center reveal">
+  <p class="eyebrow">CHAPTER 03 · A LETTER FOR YOU</p>
+  <h2>有些话，想亲口说给你听</h2>
+  <p class="lead">这封信写给全世界独一无二的延梦霏小朋友。</p>
+  <div class="envelope-wrap" style="margin-top:38px">
+   <button class="envelope" id="envelope" aria-label="打开写给你的信">
+    <span class="env-body"></span><span class="env-flap"></span><span class="seal">♥</span>
+   </button>
+   <button class="btn" id="openLetter">拆开这封信</button>
+   <article class="letter" id="letterPaper">
+    <h3>亲爱的延梦霏小朋友：</h3>
+    <p>展信欢颜。</p>
+    <p>圣诞节又到了，想了很久，不知道应该送你什么礼物。后来发现，好像有一件事情，比任何礼物都更值得。</p>
+    <p>那就是认认真真地告诉你：遇见你，真的让我觉得很幸运。</p>
+    <p>我喜欢和你聊天，喜欢和你分享生活里那些大大小小的事情，也喜欢有你参与的每一个普通日子。</p>
+    <p>如果冬天一定要下一场雪，我希望我们可以一起看；如果圣诞节一定要有一个愿望，我希望未来的每一个圣诞节，都能有你在身边。</p>
+    <p>我不敢保证未来每天都晴朗，但我想在你开心的时候陪你笑，在你不开心的时候给你拥抱，在每一个平凡的日子里，继续认真地喜欢你。</p>
+    <p>这份网页是我偷偷准备的小惊喜，希望你打开它的时候，能感受到我藏在每一片雪花、每一颗星星和每一句话里的心意。</p>
+    <p><strong>圣诞快乐，我最喜欢的延梦霏小朋友。</strong></p>
+    <p>未来的雪，我们一起看；未来的路，我们慢慢走。</p>
+    <p class="sign">永远偏爱你的人　♥</p>
+   </article>
+   <button class="btn btn-ghost" id="replayLetter" style="display:none">再读一次</button>
+  </div>
+ </div>
+</section>
+
+<section class="scene alt" id="gift">
+ <div class="section-inner center reveal">
+  <p class="eyebrow">CHAPTER 04 · THE SECRET GIFT</p>
+  <h2>圣诞老人留下了<br><span class="gold">一份秘密礼物</span></h2>
+  <p class="lead">宝贝，轻轻点一下礼物盒，看看里面藏着什么。</p>
+  <div class="gift-stage">
+   <button class="gift" id="giftBtn" aria-label="打开圣诞礼物"><span class="gift-lid"></span><span class="gift-box"></span><span class="bow"></span></button>
+   <div class="gift-glow"></div>
+  </div>
+  <div class="gift-message" id="giftMessage">
+   <p class="eyebrow">A LITTLE SECRET FOR YOU</p>
+   <h3 class="gold" style="font-size:26px">今年最好的礼物，是你。</h3>
+   <p class="lead" style="font-size:15px">如果一定要问我，今年最好的圣诞礼物是什么。<br>那就是有你。<br>而我还想把未来很多年的圣诞节，都变成送给你的礼物。</p>
+   <p class="small">愿每一个平凡的日子，都有一点点因为你而发亮。</p>
+  </div>
+ </div>
+</section>
+
+<section class="scene" id="wishes">
+ <div class="section-inner center reveal">
+  <p class="eyebrow">CHAPTER 05 · OUR WISHES</p>
+  <h2>把想和你做的事<br><span class="gold">一颗一颗点亮</span></h2>
+  <p class="lead">点击一颗星星，收藏一个想和你一起实现的愿望。</p>
+  <div class="wishes" id="wishesGrid">
+   <button class="wish"><span class="star">✦</span><p>一起看一场真正的大雪</p><small>点亮这个愿望</small></button>
+   <button class="wish"><span class="star">✧</span><p>一起去看海边的日落</p><small>点亮这个愿望</small></button>
+   <button class="wish"><span class="star">✦</span><p>一起去很多没去过的地方</p><small>点亮这个愿望</small></button>
+   <button class="wish"><span class="star">✧</span><p>一起做很多好吃的东西</p><small>点亮这个愿望</small></button>
+   <button class="wish"><span class="star">✦</span><p>一起拍很多很多照片</p><small>点亮这个愿望</small></button>
+   <button class="wish"><span class="star">✧</span><p>一起度过未来每一个圣诞节</p><small>点亮这个愿望</small></button>
+  </div>
+  <form class="add-wish" id="addWishForm"><input id="newWish" maxlength="40" placeholder="再写下一件想和我一起做的事……" aria-label="新增愿望"><button class="btn" type="submit">收藏愿望 +</button></form>
+  <p class="small" style="margin-top:14px">愿望会保存在这台设备的浏览器里。</p>
+ </div>
+</section>
+
+<section class="starfield scene" id="starlight">
+ <div class="section-inner center reveal">
+  <p class="eyebrow">CHAPTER 06 · MAKE A WISH</p>
+  <h2>把愿望交给<span class="gold">星空</span></h2>
+  <p class="lead">闭上眼睛，想一想此刻最想实现的事情。<br>然后，把它轻轻告诉星星。</p>
+  <form class="wish-form" id="starWishForm"><input class="wish-input" id="starWishInput" maxlength="80" placeholder="写下你想实现的愿望……" aria-label="写下星空愿望"><button class="btn" type="submit">把愿望送给星空</button></form>
+  <div class="wish-result" id="wishResult" aria-live="polite"></div>
+  <button class="btn btn-ghost" id="showWishes" type="button">看看我们许下的愿望</button>
+  <div class="small" id="savedWishes" style="margin-top:15px"></div>
+ </div>
+</section>
+
+<section class="final" id="forever">
+ <div class="section-inner reveal">
+  <p class="eyebrow">THE LAST CHAPTER · FOREVER WITH YOU</p>
+  <h2>MERRY CHRISTMAS,<br><i>MY LOVE.</i></h2>
+  <div class="final-message">
+   如果世界上真的有圣诞奇迹，<br>那么我想，我的奇迹就是遇见你。<br><br>
+   希望以后每个冬天，<br>我们都可以一起看雪，一起拥抱，<br>一起迎接新的圣诞节。<br><br>
+   这场圣诞旅行快要结束了，<br>但我想和你一起写的故事，才刚刚开始。
+  </div>
+  <p class="gold" style="letter-spacing:.18em">TO 延梦霏小朋友</p>
+  <div class="final-star">✦</div>
+  <h3 class="gold" style="font-family:var(--serif);letter-spacing:.18em;font-size:23px">FOREVER WITH YOU</h3>
+  <div class="hidden-star" id="hiddenStar">
+   <button class="icon-btn centered" id="secretBtn" aria-label="打开第九颗星星" style="width:54px;height:54px;color:#ffe2a0;border-color:#e7c783">✦</button>
+   <p class="small">你发现了第九颗星星。点开它，还有一句悄悄话。</p>
+   <div id="secretMessage" class="gift-message" style="margin-top:15px">
+    <p class="lead">延梦霏小朋友，你已经走完了这场圣诞旅行。<br><br>但我想告诉你，真正的惊喜不是这个网页，而是我还想和你一起创造很多很多个故事。<br><br>这只是我们故事的一个小小开始。<br><br>未来还有很多场雪、很多次拥抱、很多个圣诞节。<br>我希望每一次，都有你。♥</p>
+   </div>
+  </div>
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:30px">
+   <a class="btn" href="#home">重新开始圣诞之旅</a>
+   <a class="btn btn-ghost" href="#letter">再看一次那封信</a>
+  </div>
+ </div>
+</section>
+<footer>MADE WITH LOVE · FOR 延梦霏小朋友　♥</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<audio id="bgm" loop preload="none" src="assets/music/christmas-piano.mp3"></audio>
+
+<script>
+(() => {
+ const $ = s => document.querySelector(s);
+ const $$ = s => [...document.querySelectorAll(s)];
+ const toast = (msg) => { const el=$('#toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('show'),2300); };
+
+ // Snow canvas: lightweight and responsive.
+ const canvas=$('#snow'),ctx=canvas.getContext('2d'); let flakes=[],w=0,h=0,dpr=1;
+ function resizeSnow(){dpr=Math.min(window.devicePixelRatio||1,1.6);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);flakes=Array.from({length:Math.min(95,Math.max(35,Math.floor(w/5)) )},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+0.6,v:Math.random()*.65+.25,s:Math.random()*.55-.25,a:Math.random()*.55+.2}));}
+ let snowFrame; function snow(){ctx.clearRect(0,0,w,h);for(const f of flakes){ctx.beginPath();ctx.fillStyle=`rgba(255,250,238,${f.a})`;ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.v;f.x+=f.s+Math.sin(f.y*.012)*.18;if(f.y>h+5){f.y=-5;f.x=Math.random()*w;}if(f.x>w+5)f.x=-5;if(f.x<-5)f.x=w+5;}snowFrame=requestAnimationFrame(snow);}
+ resizeSnow(); if(!matchMedia('(prefers-reduced-motion: reduce)').matches)snow();addEventListener('resize',resizeSnow);
+
+ // Progress and reveal.
+ addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;$('#progress').style.width=(max>0?scrollY/max*100:0)+'%';},{passive:true});
+ const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}}),{threshold:.12});
+ $$('.reveal').forEach(el=>io.observe(el));
+
+ // Mobile navigation.
+ const nav=$('#mobileNav');$('#menuBtn').addEventListener('click',()=>nav.classList.add('show'));$('#closeMenu').addEventListener('click',()=>nav.classList.remove('show'));$$('#mobileNav a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('show')));
+
+ // Envelope.
+ let letterOpened=false;
+ function openLetter(){if(letterOpened){$('#letterPaper').scrollIntoView({behavior:'smooth',block:'center'});return;}letterOpened=true;$('#envelope').classList.add('open');$('#letterPaper').classList.add('show');$('#openLetter').textContent='信已经打开';$('#openLetter').disabled=true;$('#replayLetter').style.display='inline-block';setTimeout(()=>$('#letterPaper').scrollIntoView({behavior:'smooth',block:'center'}),450);}
+ $('#envelope').addEventListener('click',openLetter);$('#openLetter').addEventListener('click',openLetter);
+ $('#replayLetter').addEventListener('click',()=>{const p=$('#letterPaper');p.classList.remove('show');void p.offsetWidth;p.classList.add('show');toast('再读一遍，喜欢的话可以慢慢看。');});
+
+ // Gift reveal.
+ let giftOpened=false;$('#giftBtn').addEventListener('click',()=>{if(giftOpened)return;giftOpened=true;$('#giftBtn').classList.add('open');setTimeout(()=>{$('#giftMessage').classList.add('show');$('#giftMessage').scrollIntoView({behavior:'smooth',block:'center'});},650);});
+
+ // Wish list persistence.
+ const wishKey='christmasWithYou_wishes_v1';
+ const defaults=['一起看一场真正的大雪','一起去看海边的日落','一起去很多没去过的地方','一起做很多好吃的东西','一起拍很多很多照片','一起度过未来每一个圣诞节'];
+ let wishData;
+ try{wishData=JSON.parse(localStorage.getItem(wishKey)||'null');}catch(e){wishData=null;}
+ if(!Array.isArray(wishData))wishData=defaults.map(text=>({text,done:false}));
+ function saveWishes(){try{localStorage.setItem(wishKey,JSON.stringify(wishData));}catch(e){toast('浏览器暂时无法保存愿望，请检查隐私设置。');}}
+ function renderWishes(){const grid=$('#wishesGrid');grid.innerHTML='';wishData.forEach((item,i)=>{const b=document.createElement('button');b.className='wish'+(item.done?' done':'');b.type='button';b.innerHTML=`<span class="star">${item.done?'✦':'✧'}</span><p></p><small>${item.done?'已点亮 · 再点一次取消':'点亮这个愿望'}</small>`;b.querySelector('p').textContent=item.text;b.addEventListener('click',()=>{wishData[i].done=!wishData[i].done;saveWishes();renderWishes();toast(wishData[i].done?'一颗愿望星星亮起来了 ✨':'愿望已恢复为待实现');});grid.appendChild(b);});}
+ renderWishes();
+ $('#addWishForm').addEventListener('submit',e=>{e.preventDefault();const input=$('#newWish'),v=input.value.trim();if(!v){toast('先写下一件想一起做的事吧。');return;}wishData.push({text:v,done:false});saveWishes();renderWishes();input.value='';toast('新的愿望已经收藏。');});
+
+ // Shooting star and personal wishes.
+ const savedKey='christmasWithYou_starWishes_v1';let starWishes=[];try{starWishes=JSON.parse(localStorage.getItem(savedKey)||'[]');if(!Array.isArray(starWishes))starWishes=[];}catch(e){starWishes=[];}
+ function renderSaved(){const box=$('#savedWishes');box.textContent=starWishes.length?`已经收藏 ${starWishes.length} 个星空愿望。`:'星空还在等你的第一个愿望。';}
+ function shootingStar(){const el=document.createElement('i');el.className='shooting';el.style.left=(55+Math.random()*35)+'%';el.style.top=(15+Math.random()*30)+'%';$('#starlight').appendChild(el);setTimeout(()=>el.remove(),1500);}
+ $('#starWishForm').addEventListener('submit',e=>{e.preventDefault();const input=$('#starWishInput'),v=input.value.trim();if(!v){toast('先把愿望写下来吧。');input.focus();return;}starWishes.push(v);try{localStorage.setItem(savedKey,JSON.stringify(starWishes));}catch(e){}$('#wishResult').textContent='✦　'+v+'　✦';input.value='';shootingStar();setTimeout(shootingStar,350);renderSaved();toast('愿望已经交给星空啦。');});
+ $('#showWishes').addEventListener('click',()=>{renderSaved();$('#wishResult').textContent=starWishes.length?starWishes.map((x,i)=>`${i+1}. ${x}`).join('　✦　'):'还没有许下愿望，来写下第一个吧。';});
+ renderSaved();
+
+ // Ninth star unlocks after all story chapters have been visited.
+ const visited=new Set();const chapterIds=['wonderland','memories','letter','gift','wishes','starlight','forever'];
+ const chapterObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){visited.add(e.target.id);if(chapterIds.every(id=>visited.has(id)))$('#hiddenStar').classList.add('show');}}),{threshold:.3});
+ chapterIds.forEach(id=>chapterObserver.observe(document.getElementById(id)));
+ $('#secretBtn').addEventListener('click',()=>$('#secretMessage').classList.toggle('show'));
+
+ // Optional local music. Missing file is handled quietly.
+ const audio=$('#bgm'),musicBtn=$('#musicBtn');let musicOn=false;
+ musicBtn.addEventListener('click',async()=>{if(!musicOn){try{await audio.play();musicOn=true;musicBtn.textContent='Ⅱ';toast('音乐已开启，愿这段旋律陪你一会儿。');}catch(e){toast('请先将音乐文件放入 assets/music/christmas-piano.mp3，再开启音乐。');}}else{audio.pause();musicOn=false;musicBtn.textContent='♫';toast('音乐已暂停。');}});
+ audio.addEventListener('error',()=>{musicOn=false;musicBtn.textContent='♫';});
+})();
+</script>
+</body>
+</html>
